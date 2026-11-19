@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --arena: #efe6d8;
+  --line: #d8d3c9;
+  --ink: #262624;
+  --text: #4a4842;
+  --muted: #76736c;
+  --terracota: #8e3e20;
+  --terracota-700: #6f2f17;
+  --crema: #f1e6d6;
+  --palma: #3e5a3b;
+  --parota: #8a5a33;
+  --pill-dark: #1c1c1c;
+
+  --r-hero: 28px;
+  --r-thumb: 20px;
+  --r-btn: 2px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-arena: var(--arena);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-terracota: var(--terracota);
+  --color-terracota-700: var(--terracota-700);
+  --color-crema: var(--crema);
+  --color-palma: var(--palma);
+  --color-parota: var(--parota);
+  --color-pill-dark: var(--pill-dark);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-brand: var(--font-marcellus), ui-serif, Georgia, serif;
+
+  --radius-hero: var(--r-hero);
+  --radius-thumb: var(--r-thumb);
+  --radius-btn: var(--r-btn);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--terracota);
+  color: var(--crema);
+}
+:focus-visible {
+  outline: 2px solid var(--terracota);
+  outline-offset: 3px;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ---------- Movimiento al hacer scroll ---------- */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Imagen que se descubre de abajo hacia arriba con un zoom que se asienta */
+.reveal-img {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1200ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+.reveal-img img {
+  transform: scale(1.22);
+  transition:
+    transform 1800ms var(--ease-out) var(--reveal-delay, 0ms),
+    opacity 500ms ease;
+}
+.reveal-img.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+.reveal-img.is-visible img {
+  transform: scale(1);
+}
+
+/* Titulares que suben línea por línea */
+.reveal-lines > span {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.reveal-lines > span > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1000ms var(--ease-out);
+}
+.reveal-lines > span:nth-child(2) > span {
+  transition-delay: 110ms;
+}
+.reveal-lines.is-visible > span > span {
+  transform: none;
+}
+
+/* Elementos hijos que entran en cascada */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 900ms var(--ease-out);
+}
+.is-visible .stagger > *,
+.stagger.is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+.stagger > *:nth-child(1) { transition-delay: 80ms; }
+.stagger > *:nth-child(2) { transition-delay: 150ms; }
+.stagger > *:nth-child(3) { transition-delay: 220ms; }
+.stagger > *:nth-child(4) { transition-delay: 290ms; }
+.stagger > *:nth-child(5) { transition-delay: 360ms; }
+.stagger > *:nth-child(6) { transition-delay: 430ms; }
+.stagger > *:nth-child(7) { transition-delay: 500ms; }
+.stagger > *:nth-child(8) { transition-delay: 570ms; }
+.stagger > *:nth-child(9) { transition-delay: 640ms; }
+.stagger > *:nth-child(10) { transition-delay: 710ms; }
+
+/* Iconos de comodidades: aparecen girando levemente */
+.stagger .amenity-icon {
+  transform: scale(0.6) rotate(-18deg);
+  transition: transform 900ms var(--ease-out);
+  transition-delay: inherit;
+}
+.is-visible .stagger .amenity-icon {
+  transform: none;
+}
+
+/* Líneas que crecen (títulos entre líneas, divisores) */
+.grow-x {
+  transform: scaleX(0);
+  transition: transform 1100ms var(--ease-out) 150ms;
+}
+.grow-x.from-right { transform-origin: right; }
+.grow-x.from-left { transform-origin: left; }
+.is-visible .grow-x {
+  transform: scaleX(1);
+}
+
+/* Marco de esquinas cóncavas que se dibuja */
+.draw > span:nth-child(-n + 2) { transform: scaleX(0); transition: transform 1300ms var(--ease-out); }
+.draw > span:nth-child(n + 3):nth-child(-n + 4) { transform: scaleY(0); transition: transform 1300ms var(--ease-out) 200ms; }
+.draw > span:nth-child(n + 5) { opacity: 0; transition: opacity 600ms ease 700ms; }
+.is-visible .draw > span { transform: none; opacity: 1; }
+
+/* Wordmark que se cierra (sección de marca) */
+.brand-spread > span:first-child {
+  letter-spacing: 0.5em;
+  opacity: 0;
+  transition:
+    letter-spacing 1800ms var(--ease-out),
+    opacity 1200ms ease;
+}
+.brand-spread > span:not(:first-child) {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 800ms ease 700ms, transform 900ms var(--ease-out) 700ms;
+}
+.is-visible .brand-spread > span:first-child,
+.brand-spread.is-visible > span:first-child {
+  letter-spacing: 0.08em;
+  opacity: 1;
+}
+.is-visible .brand-spread > span:not(:first-child),
+.brand-spread.is-visible > span:not(:first-child) {
+  opacity: 1;
+  transform: none;
+}
+
+/* Parallax: el script escribe --py (px) */
+[data-parallax] {
+  translate: 0 var(--py, 0px);
+  will-change: translate;
+}
+.parallax-img img {
+  scale: 1.14;
+}
+
+/* Cinta en movimiento */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* Hero: entrada línea por línea */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.line-mask > span {
+  display: block;
+  animation: line-up 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+.fade-scale {
+  animation: fade-scale 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms both;
+}
+@keyframes fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pestaña del nav: curvas cóncavas que la funden con el marco blanco */
+.nav-tab::before,
+.nav-tab::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: var(--r-hero);
+  height: var(--r-hero);
+  pointer-events: none;
+}
+.nav-tab::before {
+  right: calc(100% - 1px);
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--r-hero) - 0.5px), var(--bg) var(--r-hero));
+}
+.nav-tab::after {
+  left: calc(100% - 1px);
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--r-hero) - 0.5px), var(--bg) var(--r-hero));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .stagger > *,
+  .stagger .amenity-icon,
+  .reveal-lines > span > span,
+  .grow-x,
+  .draw > span,
+  .brand-spread > span {
+    opacity: 1 !important;
+    transform: none !important;
+    letter-spacing: inherit;
+    transition: none;
+  }
+  .reveal-img {
+    clip-path: none;
+  }
+  .reveal-img img {
+    transform: none;
+  }
+  [data-parallax] {
+    translate: none !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .line-mask > span,
+  .fade-scale {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
