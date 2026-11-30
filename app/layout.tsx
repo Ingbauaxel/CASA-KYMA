@@ -12,7 +12,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400"], variabl
 const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hotelplayadelcarmencasakyma.com"), // TODO: dominio final
+  metadataBase: new URL("https://hotelplayadelcarmencasakyma.com"),
   title: { default: "Hotel Kyma · Hotel boutique en Playa del Carmen", template: "%s · Hotel Kyma" },
   description:
     "Hotel boutique cerca de la playa en Playa del Carmen. Descanso, cultura mexicana y un servicio cercano para familias, parejas y viajeros de negocios.",
