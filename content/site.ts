@@ -13,10 +13,10 @@ export const site = {
     mapsQuery: "Av. 15 Norte esquina Calle 92 Norte, Playa del Carmen, Quintana Roo, México",
   },
   contact: {
-    phone: "TODO: +52 984 000 0000",
-    phoneHref: "", // TODO: "tel:+529840000000"
-    email: "TODO: reservas@hotelkyma.com",
-    whatsapp: "", // TODO: número en formato internacional sin "+", ej. "529840000000"
+    phone: "+52 984 386 7202",
+    phoneHref: "tel:+529843867202",
+    email: "casakymahotelreservas@gmail.com",
+    whatsapp: "529843867202", // número internacional sin "+"
   },
   social: {
     instagram: "", // TODO
