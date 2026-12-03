@@ -101,27 +101,6 @@ export const rooms: Room[] = [
     highlights: ["Sala independiente", "Barra con bancos", "Tina exenta", "Regadera de lluvia", "Luz cálida indirecta", "Muebles de parota"],
   },
   {
-    slug: "habitacion-balcon",
-    name: "Habitación Balcón",
-    short: "Balcón privado con sillones de madera y luz natural todo el día.",
-    heroSubtitle: "Balcón privado y luz natural",
-    headline: ["Habitación Balcón", "con terraza privada"],
-    description:
-      "Un ventanal de piso a techo se abre a un balcón con sillones de madera. Cortinas de lino, cabecera de parota y la brisa de Playa del Carmen para empezar el día sin prisa.",
-    image: "/images/habitacion-balcon.jpg",
-    gallery: [
-      { src: "/images/habitacion-balcon.jpg", alt: "Habitación con cama king y balcón con sillones de madera" },
-      { src: "/images/bano.jpg", alt: "Baño con doble lavabo y regadera de cristal" },
-    ],
-    guests: "2 huéspedes",
-    bed: "Cama King",
-    size: "TODO m²",
-    feature: "Balcón privado",
-    price: "TODO",
-    amenities: [...baseAmenities, { icon: "Sun", label: "Balcón privado" }],
-    highlights: ["Balcón con sillones", "Ventanal de piso a techo", "Cortinas de lino", "Cabecera de parota", "Luz natural", "Ideal para parejas"],
-  },
-  {
     slug: "habitacion-jardin",
     name: "Habitación Jardín",
     short: "Ventanal hacia la vegetación y cortinas de lino para despertar sin prisa.",
@@ -191,9 +170,9 @@ export const intro = {
   text: "En Kyma te recibimos como en casa: trato cercano, madera de parota, barro y ratán, luz cálida y la playa a unos pasos. Un hotel boutique pensado para descansar de verdad.",
   features: [`A ${site.beachMinutes} min de la playa`, "Familias, parejas y negocios", "Restaurante de cocina mexicana", "Rooftop con alberca"],
   gallery: [
-    { src: "/images/habitacion-balcon.jpg", alt: "Habitación con balcón y cabecera de parota" },
-    { src: "/images/restaurante.jpg", alt: "Restaurante con pérgola de madera y sillas de ratán" },
     { src: "/images/habitacion-jardin.jpg", alt: "Habitación con ventana hacia la vegetación" },
+    { src: "/images/restaurante.jpg", alt: "Restaurante con pérgola de madera y sillas de ratán" },
+    { src: "/images/habitacion-familiar.jpg", alt: "Habitación amplia con sillón y clóset abierto" },
   ],
 };
 

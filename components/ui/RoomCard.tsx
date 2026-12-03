@@ -11,7 +11,7 @@ export function RoomCard({ room, delay = 0 }: { room: Room; delay?: number }) {
             src={room.image}
             alt={room.name}
             fill
-            sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 85vw"
+            sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 85vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           />
         </div>

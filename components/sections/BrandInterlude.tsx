@@ -7,13 +7,13 @@ export function BrandInterlude() {
     <section aria-label="Hotel Kyma" className="relative h-[55vh] min-h-[380px] overflow-hidden md:h-[70vh]">
       {/* TODO: reemplazar por una foto de detalle dedicada (textil, madera, barro) en alta resolución */}
       <Image
-        src="/images/habitacion-balcon.jpg"
+        src="/images/restaurante.jpg"
         alt=""
         fill
         sizes="100vw"
         data-parallax="0.25"
         className="scale-[1.75] object-cover"
-        style={{ objectPosition: "72% 62%" }}
+        style={{ objectPosition: "30% 80%" }}
       />
       <div aria-hidden className="absolute inset-0 bg-terracota/70 mix-blend-multiply" />
       <div aria-hidden className="absolute inset-0 bg-terracota-700/30" />
